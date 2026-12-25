@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PURE V STAR | Water Technology</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #061326;
+  color: white;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #030c1b;
+  border-bottom: 1px solid #b99a58;
+}
+
+.brand {
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 20px;
+  transition: min-height .45s ease, justify-content .45s ease;
+}
+
+.logo {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  transition: width .45s ease, height .45s ease;
+}
+
+.brand-name {
+  text-align: center;
+  transition: text-align .45s ease;
+}
+
+.brand-name h1 {
+  font-family: Georgia, serif;
+  font-size: 39px;
+  letter-spacing: 3px;
+  color: white;
+}
+
+.brand-name p {
+  color: #dfbd70;
+  font-size: 14px;
+  letter-spacing: 6px;
+  margin-top: 8px;
+}
+
+/* SCROLL ANIMATION */
+
+header.scrolled .brand {
+  min-height: 75px;
+  justify-content: flex-start;
+  padding: 8px 5%;
+}
+
+header.scrolled .logo {
+  width: 55px;
+  height: 55px;
+}
+
+header.scrolled .brand-name {
+  text-align: left;
+}
+
+header.scrolled .brand-name h1 {
+  font-size: 22px;
+}
+
+header.scrolled .brand-name p {
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 3px;
+}
+
+/* NAVIGATION */
+
+nav {
+  background: #0d2038;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 15px 10px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #e4bf70;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 390px;
+  padding: 80px 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, #030c1b 10%, #061326dd 55%, #06132688),
+    url("https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=1600")
+    center/cover;
+}
+
+.hero h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 6vw, 62px);
+  color: white;
+  max-width: 600px;
+}
+
+.hero h2 span {
+  color: #dfbd70;
+}
+
+.hero p {
+  margin-top: 18px;
+  line-height: 1.7;
+  color: #ddd;
+  max-width: 500px;
+}
+
+.gold-button {
+  display: inline-block;
+  background: linear-gradient(120deg,#f0d18b,#bd9445);
+  color: #071326;
+  text-decoration: none;
+  padding: 14px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+  margin-top: 25px;
+  width: fit-content;
+}
+
+/* SEARCH */
+
+.search-area {
+  padding: 30px 15px 5px;
+  text-align: center;
+}
+
+.search-area input {
+  width: 90%;
+  max-width: 550px;
+  padding: 15px;
+  border-radius: 30px;
+  border: 1px solid #c6a45d;
+  background: #10243d;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+/* SECTIONS */
+
+.section {
+  padding: 45px 6%;
+}
+
+.section h2 {
+  font-family: Georgia, serif;
+  color: #e1bd71;
+  font-size: 27px;
+  margin-bottom: 25px;
+}
+
+/* CATEGORIES */
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(125px,1fr));
+  gap: 15px;
+}
+
+.category {
+  text-align: center;
+  background: #10243d;
+  border: 1px solid #806a3f;
+  padding: 22px 10px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.category:hover,
+.category.active {
+  background: #b48e48;
+  color: #071326;
+}
+
+/* PRODUCTS */
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 22px;
+}
+
+.card {
+  background: #102139;
+  border: 1px solid #655536;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform .25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #e0bd72;
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  padding: 15px;
+  background: white;
+}
+
+.card-content {
+  padding: 17px;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.price {
+  font-size: 21px;
+  font-weight: bold;
+  color: #e5c276;
+  margin-bottom: 15px;
+}
+
+.enquire {
+  display: block;
+  padding: 11px;
+  background: #d2ae65;
+  color: #071326;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 5px;
+}
+
+/* TRUST SECTION */
+
+.trust {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: 20px;
+  padding: 35px 6%;
+  background: #10243d;
+  text-align: center;
+}
+
+.trust div {
+  color: #e1bd71;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+  background: #020a17;
+  padding: 45px 20px;
+  text-align: center;
+  line-height: 2;
+  border-top: 1px solid #a88a4e;
+}
+
+footer h2 {
+  color: #dfbd70;
+  font-family: Georgia,serif;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  box-shadow: 0 4px 15px #0008;
+}
+
+.whatsapp svg {
+  width: 34px;
+  fill: white;
+}
+
+@media(max-width:600px) {
+  .brand { min-height: 145px; gap: 12px; }
+  .logo { width: 105px; height: 105px; }
+  .brand-name h1 { font-size: 25px; }
+  .brand-name p { font-size: 9px; letter-spacing: 3px; }
+  nav { gap: 16px; }
+  nav a { font-size: 11px; }
+  .hero { min-height: 330px; padding: 55px 7%; }
+  .section { padding: 35px 5%; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header id="mainHeader">
+
+  <div class="brand">
+
+    <img src="logo.jpeg" class="logo"
+         alt="Pure V Star official logo">
+
+    <div class="brand-name">
+      <h1>PURE V STAR</h1>
+      <p>WATER TECHNOLOGY</p>
+    </div>
+
+  </div>
+
+  <nav>
+    <a href="#">HOME</a>
+    <a href="#categories">CATEGORIES</a>
+    <a href="#products">PRODUCTS</a>
+    <a href="#contact">CONTACT US</a>
+  </nav>
+
+</header>
+
+<section class="hero">
+
+  <h2>Luxury Water.<br>
+  <span>Smarter Living.</span></h2>
+
+  <p>
+    Explore premium water purifiers, geysers,
+    kitchen chimneys, solar solutions and more.
+  </p>
+
+  <a href="#products" class="gold-button">
+    EXPLORE PRODUCTS
+  </a>
+
+</section>
+
+<div class="search-area">
+  <input type="text" id="search"
+  placeholder="Search products and brands..."
+  oninput="filterProducts()">
+</div>
+
+<section class="section" id="categories">
+
+  <h2>Explore Categories</h2>
+
+  <div class="categories">
+
+    <button class="category active"
+      onclick="showCategory('all',this)">
+      All Products
+    </button>
+
+    <button class="category"
+      onclick="showCategory('purifier',this)">
+      Water Purifiers
+    </button>
+
+    <button class="category"
+      onclick="showCategory('geyser',this)">
+      Geysers
+    </button>
+
+    <button class="category"
+      onclick="showCategory('chimney',this)">
+      Kitchen Chimneys
+    </button>
+
+    <button class="category"
+      onclick="showCategory('solar',this)">
+      Solar Products
+    </button>
+
+    <button class="category"
+      onclick="showCategory('stove',this)">
+      Gas Stoves
+    </button>
+
+  </div>
+
+</section>
+
+<section class="section" id="products">
+
+  <h2>Featured Products</h2>
+
+  <div class="products" id="productList">
+
+    <div class="card" data-category="purifier">
+      <img src="https://placehold.co/400x300/f5f5f5/14213d?text=Water+Purifier"
+           alt="Water purifier">
+      <div class="card-content">
+        <h3>Water Purifier - Model 1</h3>
+        <p class="price">₹ Add Price</p>
+        <a class="enquire" href="https://wa.me/917019542936">
+          ENQUIRE NOW
+        </a>
+      </div>
+    </div>
+
+    <div class="card" data-category="geyser">
+      <img src="https://placehold.co/400x300/f5f5f5/14213d?text=Geyser"
+           alt="Geyser">
+      <div class="card-content">
+        <h3>Geyser - Model 1</h3>
+        <p class="price">₹ Add Price</p>
+        <a class="enquire" href="https://wa.me/917019542936">
+          ENQUIRE NOW
+        </a>
+      </div>
+    </div>
+
+    <div class="card" data-category="chimney">
+      <img src="https://placehold.co/400x300/f5f5f5/14213d?text=Chimney"
+           alt="Kitchen chimney">
+      <div class="card-content">
+        <h3>Kitchen Chimney - Model 1</h3>
+        <p class="price">₹ Add Price</p>
+        <a class="enquire" href="https://wa.me/917019542936">
+          ENQUIRE NOW
+        </a>
+      </div>
+    </div>
+
+    <div class="card" data-category="solar">
+      <img src="https://placehold.co/400x300/f5f5f5/14213d?text=Solar+Panel"
+           alt="Solar panel">
+      <div class="card-content">
+        <h3>Solar Panel - Model 1</h3>
+        <p class="price">₹ Add Price</p>
+        <a class="enquire" href="https://wa.me/917019542936">
+          ENQUIRE NOW
+        </a>
+      </div>
+    </div>
+
+    <div class="card" data-category="stove">
+      <img src="https://placehold.co/400x300/f5f5f5/14213d?text=Gas+Stove"
+           alt="Gas stove">
+      <div class="card-content">
+        <h3>Gas Stove - Model 1</h3>
+        <p class="price">₹ Add Price</p>
+        <a class="enquire" href="https://wa.me/917019542936">
+          ENQUIRE NOW
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="trust">
+
+  <div>✦<br>Genuine Products</div>
+  <div>✧<br>Quality Assurance</div>
+  <div>♧<br>Expert Installation</div>
+  <div>☎<br>Customer Support</div>
+
+</section>
+
+<footer id="contact">
+
+  <h2>PURE V STAR</h2>
+  <p>WATER TECHNOLOGY</p>
+
+  <p>Authorized Aquaguard Dealership</p>
+
+  <p>Near KTG College, Srigandakavalu,
+  Bangalore - 91</p>
+
+  <p>Call: 7019542936</p>
+
+  <p>© 2026 Pure V Star Water Technology</p>
+
+</footer>
+
+<a class="whatsapp"
+href="https://wa.me/917019542936?text=Hi%20Pure%20V%20Star,%20I%20want%20to%20know%20about%20your%20products."
+target="_blank"
+aria-label="WhatsApp Pure V Star">
+
+<svg viewBox="0 0 32 32">
+<path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8c1.9 1 4 1.6 6.2 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.5c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1 1.1-3.9-.3-.4A10.4 10.4 0 1 1 16 26.5z"/>
+</svg>
+
+</a>
+
+<script>
+
+// Header changes when scrolling
+
+window.addEventListener("scroll", function() {
+
+  const header = document.getElementById("mainHeader");
+
+  if(window.scrollY > 70) {
+    header.classList.add("scrolled");
+  } else {
+    header.classList.remove("scrolled");
+  }
+
+});
+
+// Category filtering
+
+let selectedCategory = "all";
+
+function showCategory(category, button) {
+
+  selectedCategory = category;
+
+  document.querySelectorAll(".category").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  filterProducts();
+
+}
+
+// Product search
+
+function filterProducts() {
+
+  const search = document.getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".card").forEach(card => {
+
+    const matchesSearch =
+      card.innerText.toLowerCase().includes(search);
+
+    const matchesCategory =
+      selectedCategory === "all" ||
+      card.dataset.category === selectedCategory;
+
+    card.style.display =
+      matchesSearch && matchesCategory ? "" : "none";
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
